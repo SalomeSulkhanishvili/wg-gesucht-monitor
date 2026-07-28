@@ -1,0 +1,16 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Local environment and secrets
+.env
+*.env
+
+# WG monitor state
+seen_listings.json
+*.log
+
+# Local config file
+wg_monitor_config.json
