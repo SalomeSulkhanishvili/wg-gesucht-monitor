@@ -28,12 +28,11 @@ cp wg_monitor_config.example.json wg_monitor_config.json
 1. `pip install requests beautifulsoup4 --break-system-packages`
 2. Fill in `wg_monitor_config.json` (see Configuration above).
 3. Test manually: `python3 wg_monitor.py`
-4. Add to crontab (`crontab -e`), e.g. every 3 minutes:
+4. Add to crontab (`crontab -e`):
    ```
    */3 * * * * /usr/bin/python3 /path/to/wg_monitor.py >> /path/to/wg_monitor.log 2>&1
    ```
-
-The script is designed to be triggered repeatedly by cron (every 2-5 minutes) — each run is a single check, not a long-running loop.
+   The `3` in `*/3 * * * *` is the interval in minutes — this example runs every 3 minutes. Each run is a single check, not a long-running loop, so change the `3` to whatever interval you want (e.g. `*/5` for every 5 minutes, `*/10` for every 10). Avoid going much below every 2 minutes so you don't hammer WG-Gesucht's site.
 
 ## How to get a search URL
 
